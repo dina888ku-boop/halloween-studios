@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Halloween Studios is an independent game development studio creating mobile gaming experiences with Unity for Android and iOS.">
+<meta name="theme-color" content="#090909">
+<title>Halloween Studios | Independent Game Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--surface:#151515;--orange:#ff751f;--white:#fff;--muted:#999;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(9,9,9,.92);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Orbitron;font-size:17px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:25px;list-style:none;font-size:12px;color:#aaa}
+.nav-links a:hover{color:var(--orange)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.hero{min-height:760px;display:flex;align-items:center;background:linear-gradient(90deg,#090909 0%,rgba(9,9,9,.85) 55%,rgba(9,9,9,.4)),url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1800&q=85") center/cover}
+.hero-content{padding-top:85px;max-width:760px}
+.tag{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:4px}
+h1{font-family:Orbitron;font-size:clamp(38px,7vw,76px);line-height:1.17;margin:25px 0}
+h1 span{color:var(--orange)}
+.hero p{color:#bbb;line-height:1.9;max-width:580px;font-size:15px;margin-bottom:32px}
+.btn{display:inline-block;background:var(--orange);color:white;padding:15px 24px;font-size:11px;font-weight:800;letter-spacing:1px;transition:.3s}
+.btn:hover{background:white;color:#111;transform:translateY(-3px)}
+.btn-outline{background:transparent;border:1px solid #555;margin-left:10px}
+section{padding:100px 0}
+.heading{text-align:center;margin-bottom:50px}
+.heading small{color:var(--orange);letter-spacing:3px;font-weight:800}
+.heading h2{font-family:Orbitron;font-size:clamp(25px,4vw,37px);margin:15px 0}
+.heading p{color:var(--muted);font-size:14px;line-height:1.8}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-img{height:400px;background:url("https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1000&q=80") center/cover;border:1px solid var(--border)}
+.about-text h2{font-family:Orbitron;font-size:29px;margin:18px 0}
+.about-text p{color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:17px}
+.tech{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.tech span{border:1px solid #393939;padding:9px 14px;font-size:11px;color:#ddd}
+.tech strong{color:var(--orange)}
+.games{background:#101010}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.game-card{background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:.3s}
+.game-card:hover{transform:translateY(-6px);border-color:var(--orange)}
+.game-image{height:210px;display:grid;place-items:center;background:linear-gradient(135deg,#27150d,#101010);font-size:50px;color:var(--orange)}
+.game-info{padding:23px}
+.game-info small{color:var(--orange);letter-spacing:2px;font-size:10px}
+.game-info h3{font-family:Orbitron;font-size:17px;margin:12px 0}
+.game-info p{font-size:13px;color:var(--muted);line-height:1.8}
+.status{display:inline-block;margin-top:15px;color:#ffb36f;font-size:10px;border:1px solid #653b21;padding:6px 10px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{padding:30px;background:var(--surface);border:1px solid var(--border);transition:.3s}
+.service:hover{border-color:var(--orange)}
+.symbol{font-size:30px;color:var(--orange)}
+.service h3{margin:17px 0 10px}
+.service p{font-size:13px;color:var(--muted);line-height:1.8}
+.platforms{background:#101010}
+.platform-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.platform{padding:35px;background:var(--surface);border:1px solid var(--border);text-align:center}
+.platform .symbol{font-size:35px}
+.platform h3{font-family:Orbitron;margin:15px 0 8px}
+.platform p{font-size:13px;color:var(--muted)}
+.cta{text-align:center;padding:65px 25px;background:linear-gradient(120deg,#3b180b,#15100d);border:1px solid #663018}
+.cta h2{font-family:Orbitron;font-size:clamp(25px,4vw,39px);margin-bottom:15px}
+.cta p{color:#bbb;margin-bottom:25px;line-height:1.8}
+footer{padding:40px 0;text-align:center;border-top:1px solid var(--border);color:#777;font-size:12px}
+footer .logo{margin-bottom:15px;color:white}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){.menu{display:block}.nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#151515;padding:25px;flex-direction:column}.nav-links.active{display:flex}.about{grid-template-columns:1fr}.game-grid,.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.game-grid,.services-grid,.platform-grid{grid-template-columns:1fr}.hero{min-height:680px}.btn-outline{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><nav class="container">
+<a class="logo" href="#home">HALLOWEEN<span> STUDIOS</span></a>
+<button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+<ul class="nav-links" id="links">
+<li><a href="#home">HOME</a></li><li><a href="#about">ABOUT</a></li><li><a href="#games">OUR GAMES</a></li><li><a href="#services">SERVICES</a></li><li><a href="#platforms">PLATFORMS</a></li><li><a href="#contact">CONTACT</a></li>
+</ul></nav></header>
+<main>
+<section class="hero" id="home"><div class="container hero-content">
+<div class="tag">INDEPENDENT GAME DEVELOPMENT STUDIO</div>
+<h1>WE CREATE.<br>WE PLAY.<br><span>WE INSPIRE.</span></h1>
+<p>We are Halloween Studios, an independent game development studio creating unique and immersive gaming experiences for Android and iOS using Unity.</p>
+<a href="#games" class="btn">DISCOVER OUR GAMES →</a><a href="#about" class="btn btn-outline">ABOUT OUR STUDIO</a>
+</div></section>
+<section id="about"><div class="container about">
+<div class="about-img" role="img" aria-label="Creative technology workspace"></div>
+<div class="about-text"><small style="color:var(--orange);letter-spacing:3px">WHO WE ARE</small>
+<h2>SMALL TEAM. BIG IMAGINATION.</h2>
+<p>Halloween Studios is an independent game development studio driven by creativity, passion, and innovation.</p>
+<p>We focus on building original mobile gaming experiences that combine engaging gameplay, creative design, and memorable worlds.</p>
+<p>Using Unity, we bring our ideas to life and develop experiences for players on Android and iOS.</p>
+<div class="tech"><span><strong>ENGINE:</strong> UNITY</span><span><strong>PLATFORM:</strong> ANDROID</span><span><strong>PLATFORM:</strong> iOS</span></div>
+</div></div></section>
+<section class="games" id="games"><div class="container">
+<div class="heading"><small>OUR CREATIONS</small><h2>OUR GAMES</h2><p>Explore the games and experiences from our studio.</p></div>
+<div class="game-grid">
+<article class="game-card"><div class="game-image">🎮</div><div class="game-info"><small>HALLOWEEN STUDIOS ORIGINAL</small><h3>COMING SOON</h3><p>An exciting new gaming experience is currently in development. Stay tuned for updates.</p><span class="status">IN DEVELOPMENT</span></div></article>
+<article class="game-card"><div class="game-image">👾</div><div class="game-info"><small>NEW ADVENTURE</small><h3>COMING SOON</h3><p>New worlds, unique challenges, and unforgettable gameplay experiences are on the way.</p><span class="status">IN DEVELOPMENT</span></div></article>
+<article class="game-card"><div class="game-image">🌌</div><div class="game-info"><small>MORE EXPERIENCES</small><h3>COMING SOON</h3><p>We are working on new ideas and original games for mobile players.</p><span class="status">PLANNING</span></div></article>
+</div></div></section>
+<section id="services"><div class="container">
+<div class="heading"><small>OUR EXPERTISE</small><h2>GAME DEVELOPMENT</h2><p>Turning creative ideas into interactive experiences.</p></div>
+<div class="services-grid">
+<div class="service"><div class="symbol">🎮</div><h3>Game Development</h3><p>Developing interactive mobile games using the Unity engine.</p></div>
+<div class="service"><div class="symbol">⚙️</div><h3>Game Programming</h3><p>Creating gameplay mechanics, systems, and game functionality.</p></div>
+<div class="service"><div class="symbol">🎨</div><h3>Game Art & Design</h3><p>Designing game visuals, interfaces, characters, and environments.</p></div>
+<div class="service"><div class="symbol">📱</div><h3>Mobile Optimization</h3><p>Optimizing performance and gameplay for mobile devices.</p></div>
+<div class="service"><div class="symbol">🎬</div><h3>Animation</h3><p>Creating animations to make characters and worlds feel alive.</p></div>
+<div class="service"><div class="symbol">🔊</div><h3>Audio Experience</h3><p>Adding sound effects and audio elements to enhance gameplay.</p></div>
+</div></div></section>
+<section class="platforms" id="platforms"><div class="container">
+<div class="heading"><small>WHERE WE PLAY</small><h2>OUR PLATFORMS</h2><p>Building mobile experiences for players everywhere.</p></div>
+<div class="platform-grid"><div class="platform"><div class="symbol">🤖</div><h3>ANDROID</h3><p>Mobile games for Android devices.</p></div><div class="platform"><div class="symbol">📱</div><h3>iOS</h3><p>Mobile games for iPhone and iPad.</p></div></div>
+</div></section>
+<section id="contact"><div class="container"><div class="cta">
+<h2>LET'S CREATE SOMETHING EPIC.</h2><p>Have a project, business inquiry, or collaboration idea? Get in touch with Halloween Studios.</p>
+<a href="mailto:YOUR_EMAIL@example.com" class="btn">CONTACT OUR STUDIO →</a>
+</div></div></section>
+</main>
+<footer><div class="container"><div class="logo">HALLOWEEN<span> STUDIOS</span></div><p>Independent Game Development Studio</p><p style="margin-top:12px">© <span id="year"></span> Halloween Studios. All Rights Reserved.</p><p style="margin-top:8px">Made with passion and Unity.</p></div></footer>
+<script>
+const menu=document.getElementById("menu");
+const links=document.getElementById("links");
+menu.addEventListener("click",()=>{const open=links.classList.toggle("active");menu.setAttribute("aria-expanded",String(open));});
+document.querySelectorAll(".nav-links a").forEach(link=>link.addEventListener("click",()=>{links.classList.remove("active");menu.setAttribute("aria-expanded","false");}));
+document.getElementById("year").textContent=new Date().getFullYear();
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target);}}),{threshold:.12});
+ document.querySelectorAll(".heading,.about-text,.about-img,.hero-content,.game-card,.service,.platform,.cta").forEach(el=>{el.classList.add("reveal");observer.observe(el);});
+}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("show"));}
+</script>
+</body>
+</html>
